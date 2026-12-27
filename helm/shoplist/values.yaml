@@ -1,0 +1,75 @@
+﻿
+imagePullPolicy: Never
+
+backend:
+  replicas: 1
+  image:
+    repository: shoplist-backend
+    tag: local
+  port: 5000
+  database:
+    host: postgres
+    name: shoplist
+    user: shopuser
+    password: shoppass
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+stats:
+  replicas: 1
+  image:
+    repository: shoplist-stats
+    tag: local
+  port: 3000
+  backendUrl: http://backend:5000
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+frontend:
+  replicas: 1
+  image:
+    repository: shoplist-frontend
+    tag: local
+  port: 80
+  nodePort: 30080
+  service:
+    type: NodePort
+  resources:
+    requests:
+      cpu: 50m
+      memory: 32Mi
+    limits:
+      cpu: 200m
+      memory: 64Mi
+
+postgres:
+  image:
+    repository: postgres
+    tag: 15-alpine
+  port: 5432
+  database: shoplist
+  user: shopuser
+  password: shoppass
+  storage: 1Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+
+backup:
+  enabled: true
+  storage: 1Gi
+  schedule: "0 2 * * *"
