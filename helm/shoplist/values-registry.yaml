@@ -1,0 +1,16 @@
+﻿imagePullPolicy: IfNotPresent
+
+backend:
+  image:
+    repository: ghcr.io/ruti613/shoplist-backend
+    tag: "55e0abf"
+
+stats:
+  image:
+    repository: ghcr.io/ruti613/shoplist-stats
+    tag: "55e0abf"
+
+frontend:
+  image:
+    repository: ghcr.io/ruti613/shoplist-frontend
+    tag: "55e0abf"
