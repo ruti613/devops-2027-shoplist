@@ -10,5 +10,5 @@ COPY app.py .
 
 EXPOSE 5000
 
-CMD ["pyton", "app.py"]
+CMD ["python", "app.py"]
 
